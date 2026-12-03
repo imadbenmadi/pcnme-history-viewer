@@ -9,8 +9,9 @@ in the page. Exported 25 Nov 2026.
 [![Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24500522.svg)](https://doi.org/10.5281/zenodo.24500522)
 [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24526626.svg)](https://doi.org/10.5281/zenodo.24526626)
 
-**Open it in the browser: [https://imadbenmadi.github.io/pcnme-history-viewer/](https://imadbenmadi.github.io/pcnme-history-viewer/)** (nothing to install).
-[This link](https://imadbenmadi.github.io/pcnme-history-viewer/#vfc/S3/pcnme/3000/fast/greedy) plays PCNME next to Greedy under overload (scenario S3).
+**Website: [https://imadbenmadi.github.io/pcnme-history-viewer/](https://imadbenmadi.github.io/pcnme-history-viewer/)** (nothing to install): what PCNME is, the results, the animated
+explainers, the paper and the data, with a button for each map. **The viewer alone:**
+[https://imadbenmadi.github.io/pcnme-history-viewer/viewer/](https://imadbenmadi.github.io/pcnme-history-viewer/viewer/#vfc/S3/pcnme/3000/fast/greedy) plays PCNME next to Greedy in S3.
 
 ![PCNME and Greedy side by side](https://raw.githubusercontent.com/imadbenmadi/pcnme-src/main/docs/img/viewer-compare-s3.png)
 

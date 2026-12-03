@@ -6,7 +6,11 @@ Interactive replays of the PCNME experiments: every scenario and method on the V
 [![Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24500522.svg)](https://doi.org/10.5281/zenodo.24500522)
 [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24526626.svg)](https://doi.org/10.5281/zenodo.24526626)
 
-## Run
+**Open it in the browser: [https://imadbenmadi.github.io/pcnme-history-viewer/](https://imadbenmadi.github.io/pcnme-history-viewer/)** (nothing to install). Example:
+[https://imadbenmadi.github.io/pcnme-history-viewer/#vfc/S3/pcnme/3000/fast/greedy](https://imadbenmadi.github.io/pcnme-history-viewer/#vfc/S3/pcnme/3000/fast/greedy) plays PCNME next to Greedy in
+scenario S3.
+
+## Run it on your machine
 
 Requires Python 3.9 or newer; nothing else is installed.
 

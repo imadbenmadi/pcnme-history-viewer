@@ -27,7 +27,7 @@ jobs:
       - name: Keep only the site
         run: |
           mkdir -p _site
-          cp -r index.html .nojekyll viewer static data explain img paper _site/
+          cp -r index.html .nojekyll viewer static data explain img _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

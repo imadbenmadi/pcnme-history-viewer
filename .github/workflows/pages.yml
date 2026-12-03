@@ -1,5 +1,5 @@
 # Publishes this folder as it is to GitHub Pages (Settings -> Pages -> Source: GitHub Actions).
-# index.html reads data/ directly, so there is nothing to build.
+# index.html is the home page; viewer/ reads data/ directly, so there is nothing to build.
 name: Pages
 
 on:
@@ -27,7 +27,7 @@ jobs:
       - name: Keep only the site
         run: |
           mkdir -p _site
-          cp -r index.html .nojekyll static data _site/
+          cp -r index.html .nojekyll viewer static data explain img paper _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

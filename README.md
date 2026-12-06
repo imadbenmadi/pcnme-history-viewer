@@ -7,13 +7,12 @@ agent's decisions. Every scenario and method on the VFC grid and on real Luxembo
 Everything on screen comes from the runs' logs; nothing is simulated in the page. Exported 25 Nov 2026.
 
 [![Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24500522.svg)](https://doi.org/10.5281/zenodo.24500522)
-[![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24526626.svg)](https://doi.org/10.5281/zenodo.24526626)
 
 **Website: [https://imadbenmadi.github.io/pcnme-history-viewer/](https://imadbenmadi.github.io/pcnme-history-viewer/)** (nothing to install): what PCNME is, the results, the animated
 explainers, the paper and the data, with a button for each map. **The viewer alone:**
 [https://imadbenmadi.github.io/pcnme-history-viewer/viewer/](https://imadbenmadi.github.io/pcnme-history-viewer/viewer/#vfc/S3/pcnme/3000/fast/greedy) plays PCNME next to Greedy in S3.
 
-![PCNME and Greedy side by side](https://raw.githubusercontent.com/imadbenmadi/pcnme-src/main/docs/img/viewer-compare-s3.png)
+![PCNME and Greedy side by side](img/viewer-compare-s3.png)
 
 Click a zone, a car or a task to see its details. **Keys:** Space play/pause · arrow keys step ·
 `[` `]` speed · H hide the bar · F full screen · Esc close the panel. The address keeps the selection, so a

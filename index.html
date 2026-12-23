@@ -243,7 +243,7 @@
       <li><span class="num">100 ms</span><span>how long a detection of that frame stays useful</span></li>
       <li><span class="num">22.6 ms</span><span>one run of YOLOv8 on a fog node's GPU, measured on a GTX 1070</span></li>
       <li><span class="num">9.1 ms</span><span>the same run in the cloud, on an A100-class GPU (published A100 inference time plus the measured pre- and post-processing); 32 GPU slots that never fill</span></li>
-      <li><span class="num">50–200 ms</span><span>one round trip to the cloud</span></li>
+      <li><span class="num">50–200 ms</span><span>internet delay to the cloud</span></li>
       <li><span class="num">2 slots</span><span>per processor on a fog node: when many cars send at once, the queue grows</span></li>
     </ul>
   </div>
@@ -286,7 +286,7 @@
           <tbody>
             <tr class="us"><td>PCNME</td><td class="n">98.4 %<span class="bar" style="width:72px"></span></td><td class="n">2.36 J</td></tr>
             <tr><td>Greedy: earliest finish, knows the run times</td><td class="n">92.3 %<span class="bar" style="width:52px;background:#9db6ec"></span></td><td class="n">2.81 J</td></tr>
-            <tr><td>Best published DRL agent (VFC PPO)</td><td class="n">86.3 %<span class="bar" style="width:33px;background:#c8d6f3"></span></td><td class="n">3.92 J</td></tr>
+            <tr><td>Best published DRL agent (Tang &amp; Wong)</td><td class="n">90.2 %<span class="bar" style="width:47px;background:#c8d6f3"></span></td><td class="n">3.38 J</td></tr>
           </tbody>
         </table>
         <p style="color:var(--faint);font-size:13.5px;margin-top:10px">Bars start at 75 %. Mean over 20 seeds; the 95 % intervals are in the paper.</p>
@@ -302,7 +302,7 @@
       </div>
       <div class="callout plain">
         <h3>Where it does not win</h3>
-        <p>On Luxembourg's morning peak, the same network taught by the greedy rule does better (53.7 % against 49.4 %).
+        <p>On Luxembourg's morning peak, the same network taught by the greedy rule and two published DRL agents do better (52 to 54 % against 49.4 %).
           When half the fog nodes have no GPU, the greedy rule is best (96.9 % against 92.1 %). On the Docker testbed every
           method loses ground, and PCNME ranks second of eight only under overload and with mixed hardware.</p>
       </div>

@@ -6,7 +6,7 @@ agent's decisions. Every scenario and method on the VFC grid and on real Luxembo
 3000, and recordings of the Docker testbed runs (the testbed itself runs from the code, with Docker).
 Everything on screen comes from the runs' logs; nothing is simulated in the page. Exported 25 Nov 2026.
 
-[![Dataset DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24500522.svg)](https://doi.org/10.5281/zenodo.24500522)
+<!-- TODO(dataset): dataset DOI badge, once the new Zenodo record is published -->
 
 **Website: [https://imadbenmadi.github.io/pcnme-history-viewer/](https://imadbenmadi.github.io/pcnme-history-viewer/)** (nothing to install): what PCNME is, the results, the animated
 explainers, the paper and the data, with a button for each map. **The viewer alone:**

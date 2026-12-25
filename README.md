@@ -4,7 +4,7 @@ Replays of the PCNME experiments, as they happened: cars moving through the fog 
 travelling to where it was placed and coming back on time, late or not at all, the queues filling, the
 agent's decisions. Every scenario and method on the VFC grid and on real Luxembourg traffic (LuST), seeds
 3000, and recordings of the Docker testbed runs (the testbed itself runs from the code, with Docker).
-Everything on screen comes from the runs' logs; nothing is simulated in the page. Exported 25 Nov 2026.
+Everything on screen comes from the runs' logs; nothing is simulated in the page. Exported 25 Dec 2026.
 
 <!-- TODO(dataset): dataset DOI badge, once the new Zenodo record is published -->
 

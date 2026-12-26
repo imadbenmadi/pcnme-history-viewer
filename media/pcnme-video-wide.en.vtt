@@ -1,0 +1,269 @@
+WEBVTT
+
+1
+00:00:05.930 --> 00:00:09.799
+A connected car sees the road through its cameras.
+
+2
+00:00:09.849 --> 00:00:15.080
+Frame after frame, every one has to be understood, right now.
+
+3
+00:00:15.940 --> 00:00:20.766
+A detection result is useful for only about a tenth of a second.
+
+4
+00:00:20.816 --> 00:00:24.043
+And the car cannot do all this work itself,
+
+5
+00:00:24.093 --> 00:00:26.600
+so it sends the tasks away.
+
+6
+00:00:28.490 --> 00:00:29.523
+But where to?
+
+7
+00:00:29.573 --> 00:00:34.688
+A fog node beside the road is close, but has only a few slots.
+
+8
+00:00:34.738 --> 00:00:37.688
+The cloud is powerful, but far away:
+
+9
+00:00:37.738 --> 00:00:42.150
+the trip alone can take longer than the deadline.
+
+10
+00:00:42.960 --> 00:00:44.530
+And it gets harder.
+
+11
+00:00:44.580 --> 00:00:48.707
+When many cars send work at once, queues fill up.
+
+12
+00:00:48.757 --> 00:00:53.055
+And the car keeps driving: the answer must find it,
+
+13
+00:00:53.105 --> 00:00:55.430
+even in the next zone.
+
+14
+00:00:57.970 --> 00:01:00.819
+Today there are two kinds of answers.
+
+15
+00:01:00.869 --> 00:01:03.326
+Optimisers find excellent plans,
+
+16
+00:01:03.376 --> 00:01:06.930
+but they are slow and need to know the future.
+
+17
+00:01:06.980 --> 00:01:12.101
+Learning agents decide in microseconds, but start knowing nothing,
+
+18
+00:01:12.151 --> 00:01:16.440
+and miss thousands of deadlines while they learn.
+
+19
+00:01:18.990 --> 00:01:20.586
+PCNME joins the two.
+
+20
+00:01:20.636 --> 00:01:25.860
+The optimiser teaches the agent, before it ever goes live.
+
+21
+00:01:28.470 --> 00:01:29.912
+Here is the system.
+
+22
+00:01:29.962 --> 00:01:33.994
+The city is split into fog zones, each with a radio,
+
+23
+00:01:34.044 --> 00:01:37.134
+a fog server and its own decision maker.
+
+24
+00:01:37.184 --> 00:01:41.530
+They share one message broker and one link to the cloud.
+
+25
+00:01:41.580 --> 00:01:44.150
+PCNME works in three steps.
+
+26
+00:01:50.930 --> 00:01:52.495
+Step one, offline.
+
+27
+00:01:52.545 --> 00:01:56.444
+NSGA-II plans short windows of city traffic,
+
+28
+00:01:56.494 --> 00:01:58.957
+trading time against energy.
+
+29
+00:01:59.007 --> 00:02:05.650
+From all its good plans, PCNME keeps the best-balanced one: the knee.
+
+30
+00:02:11.400 --> 00:02:12.063
+Step two.
+
+31
+00:02:12.113 --> 00:02:15.469
+The knee plan is replayed in the simulator,
+
+32
+00:02:15.519 --> 00:02:18.874
+and every decision is recorded as a lesson.
+
+33
+00:02:18.924 --> 00:02:24.650
+The agent learns from these lessons first, so it starts out skilled.
+
+34
+00:02:25.440 --> 00:02:27.005
+Step three, live.
+
+35
+00:02:27.055 --> 00:02:30.520
+A fixed rule checks every task first.
+
+36
+00:02:30.570 --> 00:02:35.840
+A boulder, too heavy for any fog node to finish in time,
+
+37
+00:02:35.890 --> 00:02:37.550
+goes to the cloud.
+
+38
+00:02:37.600 --> 00:02:40.330
+Pebbles go to the agent.
+
+39
+00:02:42.490 --> 00:02:47.763
+The agent sees forty-eight numbers: the task, the queues and links of
+
+40
+00:02:47.813 --> 00:02:51.080
+every option, and where the car is heading.
+
+41
+00:02:51.130 --> 00:02:54.089
+Options that cannot work are ruled out.
+
+42
+00:02:54.139 --> 00:02:58.717
+Of the six choices, here, four neighbour zones or the cloud,
+
+43
+00:02:58.767 --> 00:03:02.920
+it picks the best, and learns from every result.
+
+44
+00:03:05.970 --> 00:03:10.768
+Because the car is moving, the agent can place a task in the zone the
+
+45
+00:03:10.818 --> 00:03:12.173
+car is driving into.
+
+46
+00:03:12.223 --> 00:03:15.476
+When the result is ready, it is published once,
+
+47
+00:03:15.526 --> 00:03:19.770
+and the broker delivers it to the car, wherever it is.
+
+48
+00:03:22.480 --> 00:03:26.266
+Here is a real run, replayed from its logs:
+
+49
+00:03:26.316 --> 00:03:31.173
+PCNME on the left, a strong greedy method on the right.
+
+50
+00:03:31.223 --> 00:03:36.580
+Same city, same cars, same tasks, under heavy overload.
+
+51
+00:03:39.920 --> 00:03:45.794
+Over twenty overload runs, PCNME delivered 98.4 percent of tasks on
+
+52
+00:03:45.844 --> 00:03:46.236
+time.
+
+53
+00:03:46.286 --> 00:03:48.977
+The greedy method reached 92.3,
+
+54
+00:03:49.027 --> 00:03:52.778
+and the best published learning agent 90.2.
+
+55
+00:03:52.828 --> 00:03:57.641
+PCNME dropped nearly six times fewer tasks than greedy,
+
+56
+00:03:57.691 --> 00:04:00.440
+and used the least energy.
+
+57
+00:04:07.480 --> 00:04:10.449
+The cold start almost disappears.
+
+58
+00:04:10.499 --> 00:04:16.854
+In its very first training episode, PCNME was already on time for 89.8
+
+59
+00:04:16.904 --> 00:04:18.409
+percent of tasks.
+
+60
+00:04:18.459 --> 00:04:23.850
+The same network trained from scratch started at 79.3.
+
+61
+00:04:25.980 --> 00:04:30.946
+Tested on two maps, a city grid and real Luxembourg traffic,
+
+62
+00:04:30.996 --> 00:04:36.213
+against eight methods, in six scenarios with twenty seeds each,
+
+63
+00:04:36.263 --> 00:04:38.720
+and on a Docker testbed.
+
+64
+00:04:39.990 --> 00:04:42.908
+PCNME is my master's thesis research.
+
+65
+00:04:42.958 --> 00:04:48.283
+The paper, the code, the dataset and the interactive viewer are all
+
+66
+00:04:48.333 --> 00:04:49.326
+linked below.
+
+67
+00:04:49.376 --> 00:04:51.430
+Thanks for watching.

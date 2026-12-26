@@ -134,6 +134,32 @@
   footer { margin-top: 90px; border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--faint); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 30px; justify-content: space-between; }
 
+  /* video: the explainer, wide on large screens, the phone cut on small ones */
+  section.film { padding: 8px 0 64px; scroll-margin-top: 72px; }
+  .film .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 18px; }
+  .film h2 { margin: 6px 0 0; }
+  .film .meta { font-family: var(--f-num); font-size: 13px; color: var(--faint); }
+  .player { position: relative; margin: 0 auto; border-radius: 16px; overflow: hidden; background: var(--soft);
+    border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 18px 48px -18px rgba(15, 23, 42, .22);
+    aspect-ratio: 16 / 9; max-width: 100%; }
+  .player.tall { aspect-ratio: 9 / 16; width: min(100%, calc(82svh * 9 / 16)); }
+  .player video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--soft); }
+  .player video::cue { font: 500 15px/1.4 var(--f-text); background: rgba(11, 13, 16, .72); color: #fff; }
+  .player .sound { position: absolute; inset: 0; display: grid; place-items: start end; border: 0; padding: 14px; cursor: pointer;
+    background: transparent; transition: opacity .2s; }
+  .player .sound span { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px 14px 16px; border-radius: 999px;
+    background: rgba(255, 255, 255, .96); color: var(--ink); font: 600 16px/1 var(--f-text);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .25); transition: transform .15s; }
+  .player .sound i { width: 38px; height: 38px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; }
+  .player .sound i svg { width: 16px; height: 16px; fill: #fff; margin-left: 2px; }
+  .player .sound small { font: 500 13px var(--f-num); color: var(--faint); }
+  .player .sound:hover span, .player .sound:focus-visible span { transform: scale(1.04); }
+  .player .sound:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+  .player .badge { position: absolute; left: 14px; top: 12px; font: 500 12px/1 var(--f-num); letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); background: rgba(255, 255, 255, .9); padding: 6px 9px; border-radius: 6px; pointer-events: none; transition: opacity .2s; }
+  .player.on .sound, .player.on .badge { opacity: 0; pointer-events: none; }
+  @media (max-width: 480px) { .player .badge { display: none; } .player .sound span { font-size: 15px; padding: 12px 20px 12px 12px; } .player .sound i { width: 34px; height: 34px; } }
+
   @media (max-width: 900px) {
     .hero .wrap, .two, .callouts { grid-template-columns: 1fr; }
     .maps, .links3 { grid-template-columns: 1fr; }
@@ -179,6 +205,7 @@
   <div class="wrap">
     <a class="brand" href="#top">PCNME<span>MSc thesis · ELTE</span></a>
     <nav class="links" aria-label="Sections">
+      <a href="#video">Video</a>
       <a href="#problem">Problem</a>
       <a href="#idea">Idea</a>
       <a href="#results">Results</a>
@@ -210,11 +237,31 @@
         <a class="btn" href="https://github.com/imadbenmadi/pcnme-src/blob/main/paper/v1/main.pdf">Read the paper</a>
         -->
       </div>
-      <p class="byline"><b>Imed-eddin Benmadi</b> · supervised by <b>Ali Abosinnee</b> · Faculty of Informatics, Eötvös Loránd University, Budapest · 2026</p>
+      <p class="byline"><a href="https://imadbenmadi.github.io/"><b>Imed-eddin Benmadi</b></a> · supervised by <b>Ali Abosinnee</b> · Faculty of Informatics, Eötvös Loránd University, Budapest · 2026</p>
     </div>
     <div class="stage" aria-label="Illustration: cars in four fog zones sending tasks to fog nodes and to the cloud">
       <canvas id="city"></canvas>
       <div class="legend"><span><i class="dot" style="background:var(--green)"></i>on time</span><span><i class="dot" style="background:var(--amber)"></i>late</span><span><i class="dot" style="background:var(--ink)"></i>car</span><span style="color:var(--faint)">illustration</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="video" aria-label="Video: PCNME explained">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">The video</div><h2>PCNME explained in <span data-film="length">five minutes</span></h2></div>
+      <span class="meta">narrated · English captions</span>
+    </div>
+    <div class="player" id="player">
+      <video id="film" muted playsinline loop preload="metadata" disablepictureinpicture
+        aria-label="PCNME explainer video: the problem, the idea, the system, how the agent decides, a real run and the results">
+        <track kind="captions" srclang="en" label="English" default>
+      </video>
+      <span class="badge">Preview · muted</span>
+      <button class="sound" id="sound" type="button" aria-label="Play the video from the start with sound">
+        <span><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></i>Watch with sound <small data-film="time"></small></span>
+      </button>
+      <noscript><a href="media/pcnme-video-wide.mp4">Watch the video (4:55)</a></noscript>
     </div>
   </div>
 </section>
@@ -448,11 +495,67 @@ Eötvös Loránd University, Faculty of Informatics. Supervisor: A. Abosinnee.</
 
 <footer>
   <div class="wrap">
-    <span>PCNME · Imed-eddin Benmadi · supervised by Ali Abosinnee · ELTE Faculty of Informatics, 2026</span>
+    <span>PCNME · <a href="https://imadbenmadi.github.io/">Imed-eddin Benmadi</a> · supervised by Ali Abosinnee · ELTE Faculty of Informatics, 2026</span>
     <span>Code MIT · Data CC BY 4.0 · <a href="https://github.com/imadbenmadi/pcnme-history-viewer">Source of this site</a></span>
   </div>
 </footer>
 
+<script>
+// The video: the wide cut on large screens, the phone cut on narrow ones. It previews muted with captions while
+// on screen; "Watch with sound" restarts it from the beginning with sound and the browser's controls.
+(() => {
+  const CUTS = {
+    wide:  { src: "media/pcnme-video-wide.mp4",  poster: "media/pcnme-video-wide.jpg",  vtt: "media/pcnme-video-wide.en.vtt",  time: "4:55", words: "five minutes" },
+    phone: { src: "media/pcnme-video-phone.mp4", poster: "media/pcnme-video-phone.jpg", vtt: "media/pcnme-video-phone.en.vtt", time: "1:39", words: "100 seconds" },
+  };
+  const player = document.getElementById("player");
+  const video = document.getElementById("film");
+  const track = video.querySelector("track");
+  const narrow = matchMedia("(max-width: 640px)");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let cut = null, visible = false, withSound = false;
+
+  function load() {
+    const next = narrow.matches ? "phone" : "wide";
+    if (next === cut || withSound) return;
+    cut = next;
+    const c = CUTS[cut];
+    player.classList.toggle("tall", cut === "phone");
+    video.poster = c.poster;
+    video.src = c.src;
+    track.src = c.vtt;
+    document.querySelectorAll("[data-film=time]").forEach((e) => (e.textContent = c.time));
+    document.querySelectorAll("[data-film=length]").forEach((e) => (e.textContent = c.words));
+    preview();
+  }
+  function showCaptions() { if (video.textTracks[0]) video.textTracks[0].mode = "showing"; }
+  function preview() {
+    if (withSound) return;
+    if (visible && !still.matches) video.play().catch(() => {});
+    else video.pause();
+  }
+  document.getElementById("sound").addEventListener("click", () => {
+    withSound = true;
+    player.classList.add("on");
+    video.loop = false;
+    video.muted = false;
+    video.controls = true;
+    video.currentTime = 0;
+    showCaptions();
+    video.play().catch(() => {});
+  });
+  video.addEventListener("loadedmetadata", showCaptions);
+  video.addEventListener("ended", () => { video.currentTime = 0; });
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (!visible && withSound) video.pause();
+    else preview();
+  }, { threshold: 0.35 }).observe(player);
+  narrow.addEventListener("change", load);
+  still.addEventListener("change", preview);
+  load();
+})();
+</script>
 <script>
 // Copy the citation.
 document.getElementById("copy").addEventListener("click", async (e) => {

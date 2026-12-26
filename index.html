@@ -270,7 +270,7 @@
   <div class="wrap">
     <div class="stat"><div class="v">98.4 %</div><div class="k">of tasks on time under overload, against 92.3 % for the greedy rule</div></div>
     <div class="stat"><div class="v">−16 %</div><div class="k">energy per task against greedy (2.36 J instead of 2.81 J)</div></div>
-    <div class="stat"><div class="v">89.8 %</div><div class="k">on time in its very first training episode; 79.3 % without the teacher</div></div>
+    <div class="stat"><div class="v">89.8 %</div><div class="k">on time in its very first training episode; 79.3 % without demonstrations</div></div>
     <div class="stat"><div class="v">2 160</div><div class="k">evaluation runs: 8 methods, 6 scenarios, 2 maps, 20 seeds, plus 240 on Docker</div></div>
   </div>
 </section>
@@ -344,18 +344,18 @@
     <div class="callouts">
       <div class="callout">
         <h3>A much smaller cold start</h3>
-        <p>In its first training episode PCNME delivers 89.8 % of tasks on time. The same network trained from scratch
+        <p>In its first training episode PCNME delivers 89.8 % of tasks on time. The same network trained without demonstrations
           starts at 79.3 % and is still at 87.2 % after one million decisions.</p>
       </div>
       <div class="callout plain">
         <h3>Where it does not win</h3>
-        <p>On Luxembourg's morning peak, the same network taught by the greedy rule and two published DRL agents do better (52 to 54 % against 49.4 %).
+        <p>On Luxembourg's morning peak, the same network pretrained on the greedy rule's plans and two published DRL agents do better (52 to 54 % against 49.4 %).
           When half the fog nodes have no GPU, the greedy rule is best (96.9 % against 92.1 %). On the Docker testbed every
           method loses ground, and PCNME ranks second of eight only under overload and with mixed hardware.</p>
       </div>
     </div>
-    <figure class="frame" style="margin-top:28px"><img src="img/training.png" alt="Training curves: pretrained PCNME starts high, the network from scratch starts low">
-      <figcaption>Training curves. The pretrained agent starts above the level that the same network trained from scratch reaches after one million decisions.</figcaption></figure>
+    <figure class="frame" style="margin-top:28px"><img src="img/training.png" alt="Training curves: pretrained PCNME starts high, the network trained without demonstrations starts low">
+      <figcaption>Training curves. The pretrained agent starts above the level that the same network trained without demonstrations reaches after one million decisions.</figcaption></figure>
   </div>
 </section>
 
@@ -467,7 +467,7 @@
   <div class="wrap">
     <div class="eyebrow">Open access</div>
     <h2>Paper, data and code</h2>
-    <p class="intro">Every number on this page comes from the published configuration and result files, and every file can be rebuilt from the code, the config and the seeds.</p>
+    <p class="intro">Every number on this page comes from the configuration and result files of the runs, and every file can be rebuilt from the code, the config and the seeds.</p>
     <div class="links3">
       <div class="res-card"><span class="tag">PAPER · DRAFT, DECEMBER 2026</span><h3>The paper</h3>
         <p>The method, the experiments and every result, with the figures generated from the result files. Not yet peer reviewed.</p>

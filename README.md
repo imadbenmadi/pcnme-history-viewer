@@ -3,7 +3,8 @@
 Replays of the PCNME experiments, as they happened: cars moving through the fog zones, every task
 travelling to where it was placed and coming back on time, late or not at all, the queues filling, the
 agent's decisions. Every scenario and method on the VFC grid and on real Luxembourg traffic (LuST), seeds
-3000, and recordings of the Docker testbed runs (the testbed itself runs from the code, with Docker).
+3000. The Docker testbed recorded tasks but no car positions, so its runs are not replayed here; the
+testbed itself runs from the code, with Docker.
 Everything on screen comes from the runs' logs; nothing is simulated in the page. Exported 25 Dec 2026.
 
 By **[Imed-eddin Benmadi](https://imadbenmadi.github.io/)**, MSc thesis at ELTE, supervised by Ali Abosinnee.

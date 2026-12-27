@@ -45,7 +45,9 @@ export class RunPicker {
     const mlabel = (m) => methodName(m) + (design ? (SUFFIX[(this.cell(sc, m) || {}).state] || "") : "");
     set("method", methods, mlabel, want.method);
     const me = $("method").value;
-    const seeds = [...new Set([...inSc.filter((r) => r.method === me).map((r) => r.seed), ...(design ? st.seeds : [])])].sort((a, b) => a - b);
+    // The published copy (GitHub Pages) holds seed 3000 of each run only: offer the seeds that have a replay.
+    const published = !!document.querySelector('meta[name="pcnme-data"]');
+    const seeds = [...new Set([...inSc.filter((r) => r.method === me).map((r) => r.seed), ...(design && !published ? st.seeds : [])])].sort((a, b) => a - b);
     set("seed", seeds, (v) => (mode === "traces" ? "recording" : String(v)), want.seed);
     const seed = +$("seed").value;
     const others = methods.filter((m) => m !== me && (design || inSc.some((r) => r.method === m && r.seed === seed)));
@@ -72,6 +74,7 @@ export class RunPicker {
     let why = "Not in this run's results.";
     if (c && c.state === "not trained") why = "Not trained yet on this map, so there is nothing to replay.";
     else if (c && c.state === "trained") why = "Trained, but not evaluated yet.";
+    else if (c && c.seeds.includes(+s.seed)) why = "Evaluated on this seed, but its replay is not in this copy of the viewer.";
     else if (c && c.seeds.length) why = `Evaluated on seeds ${c.seeds[0]}–${c.seeds[c.seeds.length - 1]}, not this one.`;
     return { what, why, note };
   }

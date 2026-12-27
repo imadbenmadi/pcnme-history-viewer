@@ -48,8 +48,47 @@ export class ReplayModel {
     A.executor.forEach((e, k) => e === "cloud" && A.start[k] != null && this.cloud.push(k));
     this.wanMax = Math.max(0.25, ...(d.pipes.wan || [0]));
     this.zone = Object.fromEntries(d.layout.zones.map((z) => [z.id, z]));
+    this.start = 0;
+    this.frames = d.cars.x.length ? d.cars.x[0].length : 0;
+    if (!Object.keys(this.zones).length && n) this.fromAttempts();
   }
-  frame(t) { return Math.max(0, Math.min(this.cars.x[0].length - 1, Math.floor(t / this.cars.step))); }
+  // A testbed recording holds tasks and attempts only: no positions, no zone samples, no pipes. Its clock starts
+  // when the containers do, so the run begins a few seconds in. Rebuild each zone's slots and queues from the
+  // attempts (busy: start..finish, queue: arrival..start), run the clock to the last event and start it at the
+  // first task.
+  fromAttempts() {
+    const A = this.attempts, step = this.cars.step;
+    this.end = Math.max(this.end, ...this.endT);
+    this.start = Math.max(0, Math.floor(Math.min(...this.tasks.t)));
+    this.arrivals = Math.max(this.arrivals, ...this.tasks.t);
+    this.frames = Math.floor(this.end / step) + 1;
+    const F = this.frames, diff = {};
+    const add = (z, type, key, a, b) => {
+      if (a == null || b == null || b <= a) return;
+      const s = (((diff[z] ??= {})[type] ??= { busy: new Float64Array(F + 1), queue: new Float64Array(F + 1) })[key]);
+      s[Math.max(0, Math.ceil(a / step))] += 1;
+      s[Math.min(F, Math.ceil(b / step))] -= 1;
+    };
+    A.executor.forEach((z, k) => {
+      const type = A.slot[k];
+      if (z === "cloud" || (type !== "gpu" && type !== "cpu") || A.start[k] == null) return;
+      add(z, type, "busy", A.start[k], A.finish[k] ?? this.end);
+      add(z, type, "queue", A.arrive[k], A.start[k]);
+    });
+    for (const [z, types] of Object.entries(diff)) {
+      this.zones[z] = {};
+      for (const [type, d] of Object.entries(types)) {
+        const slots = (this.zone[z] && this.zone[z][type]) || 1, out = { busy: [], queue: [], rho: [] };
+        let b = 0, q = 0;
+        for (let f = 0; f < F; f++) {
+          b += d.busy[f]; q += d.queue[f];
+          out.busy.push(Math.min(b, slots)); out.queue.push(q); out.rho.push(Math.min(1, b / slots));
+        }
+        this.zones[z][type] = out;
+      }
+    }
+  }
+  frame(t) { return Math.max(0, Math.min(this.frames - 1, Math.floor(t / this.cars.step))); }
   carCount() { return this.cars.ids.length; }
   carId(c) { return this.cars.ids[c]; }
   carZone(c, t) { return this.cars.zone[c][this.frame(t)]; }

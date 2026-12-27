@@ -2,7 +2,7 @@
 
 export const METHOD_ORDER = ["pcnme", "greedy", "d3qn-greedy", "d3qn-scratch", "vfc-ppo", "tang-wong", "qeco", "random"];
 export const METHOD_NAMES = {
-  pcnme: "PCNME", greedy: "Greedy", random: "Random", "d3qn-scratch": "D3QN (scratch)",
+  pcnme: "PCNME", greedy: "Greedy", random: "Random", "d3qn-scratch": "D3QN, no demos",
   "d3qn-greedy": "D3QN + greedy demos", "vfc-ppo": "VFC PPO", "tang-wong": "Tang & Wong", qeco: "QECO",
 };
 export const OPTION_NAMES = { here: "here", n1: "neighbour 1", n2: "neighbour 2", n3: "neighbour 3", n4: "neighbour 4", cloud: "cloud" };

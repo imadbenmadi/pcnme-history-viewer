@@ -15,6 +15,8 @@ import { LiveView } from "./views/live.js";
 import { TrainingView } from "./views/training.js";
 
 const clock = new Clock();
+// The published copy (GitHub Pages) sits under the project's home page; the local server has no home page.
+if (document.querySelector('meta[name="pcnme-data"]')) $("home").hidden = false;
 const controls = new TransportControls(clock);
 const state = { sources: [], source: null, adapter: null, panes: [], sel: null, lastUi: 0, lastPanel: 0, loadToken: 0 };
 
@@ -98,6 +100,8 @@ async function showRuns(sel) {
     const live = models.filter(Boolean);
     controls.setArrivals(live.length ? live[0].arrivals : 0);
     clock.setRange(live.length ? Math.max(...live.map((m) => m.end)) : 0);
+    const start = live.length ? Math.min(...live.map((m) => m.start || 0)) : 0;
+    if (start > 0) clock.seek(start); // a testbed recording begins when its containers are up
   } catch (e) {
     $("stage").innerHTML = `<div class="empty">Could not load ${esc(ids.join(", "))}: ${esc(e.message)}</div>`;
   } finally {
